@@ -14,10 +14,10 @@ class Robot(ABC):
     def velocity(self) -> Vector2:
         ...
 
-    @property
     @abstractmethod
-    def borders(self) -> Vector2:
+    def update(self, dt: float) -> None:
         ...
 
-    def update(self, dt: float) -> None:
+    @abstractmethod
+    def set_movement_direction(self, direction: Vector2) -> None:
         ...

@@ -2,12 +2,12 @@ from attrs import define
 import model.protocols as proto
 from mathematics.vector import Vector2
 
+SPEED = 300
 
 @define
 class Robot(proto.Robot):
     _position: Vector2
     _velocity: Vector2 = Vector2.zero()
-    _borders = Vector2(100, 1000)
 
     @property
     def position(self) -> Vector2:
@@ -17,15 +17,10 @@ class Robot(proto.Robot):
     def velocity(self) -> Vector2:
         return self._velocity
 
-    @property
-    def borders(self) -> Vector2:
-        return self._borders
+    def set_movement_direction(self, direction: Vector2) -> None:
+        assert not direction or abs(direction.length - 1) <  0.001
+
+        self._velocity = direction * SPEED
 
     def update(self, dt: float) -> None:
         self._position += self.velocity * dt
-
-        if self._position.x > self.borders.r:
-            self._velocity = self._velocity.with_x(-self._velocity.x)
-
-        if self._position.x < self.borders.l:
-            self._velocity = self._velocity.with_x(-self._velocity.x)
